@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HYELCHURI | Experience &amp; Arsenal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @font-face {
+            font-family: 'Geist';
+            src: url('https://cdn.jsdelivr.net/font/geist/latest/Geist-Variable.woff2') format('woff2');
+        }
+        body {
+            background-color: #0f131d;
+            color: #dfe2f1;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .luminous-border {
+            position: relative;
+        }
+        .luminous-border::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba(173, 198, 255, 0.1);
+            border-radius: inherit;
+            pointer-events: none;
+            transition: border-color 0.3s ease;
+        }
+        .luminous-border:hover::after {
+            border-color: rgba(173, 198, 255, 0.4);
+        }
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            background: rgba(28, 31, 42, 0.7);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "on-primary": "#002e6a",
+                "tertiary-fixed-dim": "#c0c6db",
+                "outline": "#8c909f",
+                "secondary-container": "#6f00be",
+                "tertiary": "#c0c6db",
+                "on-error-container": "#ffdad6",
+                "surface-dim": "#0f131d",
+                "on-tertiary-fixed": "#141b2b",
+                "inverse-primary": "#005ac2",
+                "surface-container-high": "#262a35",
+                "on-secondary-container": "#d6a9ff",
+                "on-primary-fixed": "#001a42",
+                "surface-container-low": "#171b26",
+                "outline-variant": "#424754",
+                "background": "#0f131d",
+                "on-error": "#690005",
+                "error-container": "#93000a",
+                "on-secondary-fixed": "#2c0051",
+                "surface-variant": "#313540",
+                "on-tertiary": "#293040",
+                "on-primary-fixed-variant": "#004395",
+                "primary-fixed": "#d8e2ff",
+                "tertiary-container": "#8a90a4",
+                "surface-container": "#1c1f2a",
+                "secondary-fixed-dim": "#ddb7ff",
+                "primary-fixed-dim": "#adc6ff",
+                "error": "#ffb4ab",
+                "primary": "#adc6ff",
+                "primary-container": "#4d8eff",
+                "inverse-on-surface": "#2c303b",
+                "surface-container-highest": "#313540",
+                "on-secondary-fixed-variant": "#6900b3",
+                "on-background": "#dfe2f1",
+                "inverse-surface": "#dfe2f1",
+                "surface-bright": "#353944",
+                "tertiary-fixed": "#dce2f7",
+                "on-surface": "#dfe2f1",
+                "on-tertiary-container": "#232a39",
+                "on-primary-container": "#00285d",
+                "secondary-fixed": "#f0dbff",
+                "on-tertiary-fixed-variant": "#404758",
+                "on-surface-variant": "#c2c6d6",
+                "surface": "#0f131d",
+                "on-secondary": "#490080",
+                "surface-tint": "#adc6ff",
+                "surface-container-lowest": "#0a0e18",
+                "secondary": "#ddb7ff"
+              },
+              "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+              },
+              "spacing": {
+                "margin-mobile": "20px",
+                "margin-desktop": "64px",
+                "container-max": "1200px",
+                "unit": "4px",
+                "gutter": "24px",
+                "section-gap": "128px"
+              },
+              "fontFamily": {
+                "label-caps": ["Inter"],
+                "headline-md": ["Geist"],
+                "label-mono": ["JetBrains Mono"],
+                "body-md": ["Inter"],
+                "body-lg": ["Inter"],
+                "display-lg": ["Geist"]
+              },
+              "fontSize": {
+                "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                "headline-md": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                "label-mono": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "400"}],
+                "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.04em", "fontWeight": "700"}]
+              }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary selection:text-on-primary">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20 max-w-container-max mx-auto bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-sm">
+<div class="font-headline-md text-headline-md font-bold tracking-tighter text-on-surface dark:text-on-surface">HYELCHURI</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors" href="#">Work</a>
+<a class="font-body-md text-body-md text-primary font-bold border-b-2 border-primary pb-1" href="#">Expertise</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors" href="#">AI Projects</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors" href="#">About</a>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-caps hover:scale-105 active:scale-95 transition-all">Connect</button>
+</nav>
+<main class="pt-32 pb-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Hero Section Title -->
+<header class="mb-20">
+<h1 class="font-display-lg text-display-lg text-on-surface mb-4">The Kinetic Portfolio</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Bridging the gap between high-performance engineering and strategic product vision through data-driven architectures.</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+<!-- Experience Section: Vertical Timeline -->
+<section class="lg:col-span-7">
+<div class="flex items-center gap-4 mb-12">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">work</span>
+<h2 class="font-headline-md text-headline-md">Professional Path</h2>
+</div>
+<div class="relative pl-8 border-l border-outline-variant/30 space-y-20">
+<!-- Current Role: HiLabs -->
+<div class="relative group">
+<!-- Timeline Dot -->
+<div class="absolute -left-[41px] top-2 w-5 h-5 rounded-full bg-primary border-4 border-background shadow-[0_0_15px_rgba(173,198,255,0.4)] transition-transform group-hover:scale-125"></div>
+<div class="space-y-4">
+<div class="flex flex-wrap items-baseline justify-between gap-2">
+<h3 class="font-headline-md text-headline-md text-on-surface">HiLabs</h3>
+<span class="font-label-mono text-label-mono text-primary bg-primary/10 px-3 py-1 rounded-full">Present — 2022</span>
+</div>
+<h4 class="font-body-lg text-body-lg text-primary font-bold">Product Management / Data Science</h4>
+<div class="p-6 rounded-xl bg-surface-container-low luminous-border transition-all duration-300 group-hover:bg-surface-container">
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Spearheading health-data processing engines and Python-based architectures to optimize clinical data pipelines for major healthcare payers.</p>
+<ul class="space-y-4">
+<li class="flex gap-4 items-start">
+<span class="material-symbols-outlined text-primary mt-1" style="font-size: 18px;">analytics</span>
+<p class="font-body-md text-body-md text-on-surface">Engineered automated provider data reconciliation tools, reducing processing latency by 40% using advanced Python multiprocessing.</p>
+</li>
+<li class="flex gap-4 items-start">
+<span class="material-symbols-outlined text-primary mt-1" style="font-size: 18px;">hub</span>
+<p class="font-body-md text-body-md text-on-surface">Architected a scalable NLP framework for extracting clinical insights from unstructured medical records with 94% precision.</p>
+</li>
+<li class="flex gap-4 items-start">
+<span class="material-symbols-outlined text-primary mt-1" style="font-size: 18px;">strategy</span>
+<p class="font-body-md text-body-md text-on-surface">Collaborated with engineering leads to define the roadmap for AI-driven anomaly detection in claims adjudication.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Previous Role -->
+<div class="relative group opacity-60 hover:opacity-100 transition-opacity">
+<div class="absolute -left-[41px] top-2 w-5 h-5 rounded-full bg-outline-variant border-4 border-background transition-transform group-hover:scale-125 group-hover:bg-primary"></div>
+<div class="space-y-2">
+<div class="flex items-baseline justify-between">
+<h3 class="font-body-lg text-body-lg font-bold text-on-surface">Previous Engagement</h3>
+<span class="font-label-mono text-label-mono text-on-surface-variant">2021 — 2022</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Systems Analyst and Backend Optimization for large-scale data migrations.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Technical Arsenal Section: Bento Grid -->
+<section class="lg:col-span-5">
+<div class="flex items-center gap-4 mb-12">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">terminal</span>
+<h2 class="font-headline-md text-headline-md">Technical Arsenal</h2>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- AI / Data Science -->
+<div class="col-span-2 p-6 rounded-xl bg-surface-container-high border border-white/5 space-y-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-body-lg">memory</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">AI / DATA SCIENCE</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="font-label-mono text-label-mono bg-surface-container-highest px-3 py-1 rounded">Python (Expert)</span>
+<span class="font-label-mono text-label-mono bg-surface-container-highest px-3 py-1 rounded">PyTorch</span>
+<span class="font-label-mono text-label-mono bg-surface-container-highest px-3 py-1 rounded">Pandas</span>
+<span class="font-label-mono text-label-mono bg-surface-container-highest px-3 py-1 rounded">Scikit-learn</span>
+<span class="font-label-mono text-label-mono bg-surface-container-highest px-3 py-1 rounded">NLP</span>
+<span class="font-label-mono text-label-mono bg-surface-container-highest px-3 py-1 rounded">Generative AI</span>
+</div>
+</div>
+<!-- Engineering -->
+<div class="p-6 rounded-xl bg-surface-container border border-white/5 space-y-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-body-lg">architecture</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">ENGINEERING</span>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-label-mono text-label-mono text-on-surface">PostgreSQL</span>
+<span class="font-label-mono text-label-mono text-on-surface">Docker</span>
+<span class="font-label-mono text-label-mono text-on-surface">AWS Cloud</span>
+<span class="font-label-mono text-label-mono text-on-surface">Redis</span>
+</div>
+</div>
+<!-- Product -->
+<div class="p-6 rounded-xl bg-surface-container border border-white/5 space-y-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-body-lg">dashboard</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">PRODUCT</span>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-label-mono text-label-mono text-on-surface">Roadmapping</span>
+<span class="font-label-mono text-label-mono text-on-surface">Agile/Scrum</span>
+<span class="font-label-mono text-label-mono text-on-surface">User Metrics</span>
+<span class="font-label-mono text-label-mono text-on-surface">Stakeholder Mgmt</span>
+</div>
+</div>
+<!-- Business -->
+<div class="col-span-2 p-6 rounded-xl bg-primary-container/20 border border-primary/20 space-y-4 group overflow-hidden relative">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-body-lg">monitoring</span>
+<span class="font-label-caps text-label-caps text-on-surface">BUSINESS</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant pr-12">Leveraging data for strategic growth, market analysis, and healthcare domain optimization.</p>
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-8xl opacity-10 text-primary group-hover:rotate-12 transition-transform duration-500">trending_up</span>
+</div>
+</div>
+<!-- Abstract Visual Asset for Arsenal -->
+<div class="mt-8 rounded-xl overflow-hidden aspect-video relative">
+<img alt="Technical Grid" class="w-full h-full object-cover grayscale brightness-50" data-alt="A high-tech digital interface displaying complex data visualizations and abstract network connections in a dark, futuristic environment. The scene is dominated by deep blues and vibrant electric blue accents, reflecting a kinetic precision style. Glowing grid lines and floating nodes suggest a powerful AI processing architecture. The mood is professional, advanced, and meticulously organized." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoHboB7x3TkGXpPVCDYgJE31WhrvNln64Hze30Hd0U8DVZPfS0c_8h2tBOtdNpEBRNDXZsJ_XR095x64kwb_5HKTvOaQ3h8FaGERzCyutazTAoZB9iYmHwg2Fje1TJTbLR1WFCaJAArDAkVZkqDd0tnVGX52a8S9f1R83Q0VqU1KVnxeupG6F_iqBGrv1zw78nqyH6ZIERJ_kJjhkcXDi91pio8b-iXQwxCv45WL59yaDs3PHElPXMlUZptsmuRucPWzQ2KfqygTU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+<div class="absolute bottom-6 left-6">
+<div class="font-label-mono text-label-mono text-primary flex items-center gap-2">
+<span class="block w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                            System Health: Optimized
+                        </div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-section-gap border-t border-outline-variant/30 flex flex-col md:flex-row justify-between items-center gap-gutter bg-background">
+<div class="font-headline-md text-headline-md text-primary font-bold">HYELCHURI</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-label-mono text-label-mono text-on-surface-variant hover:text-primary transition-colors" href="#">GitHub</a>
+<a class="font-label-mono text-label-mono text-on-surface-variant hover:text-primary transition-colors" href="#">LinkedIn</a>
+<a class="font-label-mono text-label-mono text-on-surface-variant hover:text-primary transition-colors" href="#">ResearchGate</a>
+<a class="font-label-mono text-label-mono text-on-surface-variant hover:text-primary transition-colors" href="#">Email</a>
+</div>
+<p class="font-label-mono text-label-mono text-on-surface-variant opacity-80">© 2024 Hrishit Yelchuri. Built for the AI Era.</p>
+</footer>
+<script>
+        // Micro-interactions for scrolling
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-xl');
+            } else {
+                nav.classList.remove('shadow-xl');
+            }
+        });
+
+        // Hover effect for timeline dots
+        document.querySelectorAll('.group').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                const dot = item.querySelector('.rounded-full');
+                if(dot) dot.style.boxShadow = "0 0 20px rgba(173, 198, 255, 0.6)";
+            });
+            item.addEventListener('mouseleave', () => {
+                const dot = item.querySelector('.rounded-full');
+                if(dot) dot.style.boxShadow = "0 0 15px rgba(173, 198, 255, 0.4)";
+            });
+        });
+    </script>
+</body></html>

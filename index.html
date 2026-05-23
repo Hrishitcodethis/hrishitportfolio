@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Hrishit Yelchuri | Technical Portfolio</title>
+    <meta name="description" content="Portfolio of Hrishit Yelchuri - Bridging the gap between high-performance engineering, data science, and product vision." />
+    
+    <!-- External Stylesheets & Fonts -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+    
+    <!-- Geist Font Woff2 Fallbacks -->
+    <style>
+        @font-face {
+            font-family: 'Geist';
+            src: url('https://cdn.jsdelivr.net/npm/geist-font@1.1.0/fonts/geist-sans/Geist-Medium.woff2') format('woff2');
+            font-weight: 500;
+        }
+        @font-face {
+            font-family: 'Geist';
+            src: url('https://cdn.jsdelivr.net/npm/geist-font@1.1.0/fonts/geist-sans/Geist-Bold.woff2') format('woff2');
+            font-weight: 700;
+        }
+        
+        /* Custom CSS variables and animations */
+        :root {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: #0f131d;
+            color: #dfe2f1;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Ambient glowing gradient backdrops */
+        .kinetic-gradient {
+            background: radial-gradient(circle at 50% 50%, rgba(173, 198, 255, 0.12) 0%, rgba(15, 19, 29, 0) 70%);
+        }
+
+        .kinetic-gradient-purple {
+            background: radial-gradient(circle at 50% 50%, rgba(221, 183, 255, 0.08) 0%, rgba(15, 19, 29, 0) 70%);
+        }
+
+        /* Interactive Card Spotlight Spot */
+        .spotlight-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .spotlight-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                800px circle at var(--mouse-x, 0) var(--mouse-y, 0), 
+                rgba(173, 198, 255, 0.08), 
+                transparent 40%
+            );
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .spotlight-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Luminous Border with Gradient Stroke Mask */
+        .luminous-border {
+            position: relative;
+        }
+
+        .luminous-border::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(to bottom right, rgba(173, 198, 255, 0.15), rgba(173, 198, 255, 0.02));
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            -webkit-mask-composite: destination-out;
+            pointer-events: none;
+            transition: background 0.4s ease;
+            z-index: 2;
+        }
+
+        .luminous-border:hover::after {
+            background: linear-gradient(
+                to bottom right, 
+                rgba(173, 198, 255, 0.4), 
+                rgba(221, 183, 255, 0.2)
+            );
+        }
+
+        /* Glassmorphism Navigation and Panels */
+        .glass-panel {
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+        }
+
+        /* Text gradient effect */
+        .gradient-text {
+            background: linear-gradient(135deg, #adc6ff 0%, #ddb7ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Reveal animations classes */
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-element.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Interactive Filter Classes */
+        .project-card {
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .project-card.hidden-card {
+            opacity: 0;
+            transform: scale(0.92) translateY(15px);
+            pointer-events: none;
+            position: absolute;
+            z-index: -10;
+        }
+
+        /* Typewriter caret animation */
+        #typewriter-text::after {
+            content: '|';
+            animation: blink 0.9s step-end infinite;
+            color: #adc6ff;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+            from, to { opacity: 1 }
+            50% { opacity: 0 }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f131d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262a35;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #353944;
+        }
+    </style>
+
+    <!-- Custom Tailwind Configuration from DESIGN.md -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        surface: '#0f131d',
+                        'surface-dim': '#0f131d',
+                        'surface-bright': '#353944',
+                        'surface-container-lowest': '#0a0e18',
+                        'surface-container-low': '#171b26',
+                        'surface-container': '#1c1f2a',
+                        'surface-container-high': '#262a35',
+                        'surface-container-highest': '#313540',
+                        'on-surface': '#dfe2f1',
+                        'on-surface-variant': '#c2c6d6',
+                        'inverse-surface': '#dfe2f1',
+                        'inverse-on-surface': '#2c303b',
+                        outline: '#8c909f',
+                        'outline-variant': '#424754',
+                        'surface-tint': '#adc6ff',
+                        primary: '#adc6ff',
+                        'on-primary': '#002e6a',
+                        'primary-container': '#4d8eff',
+                        'on-primary-container': '#00285d',
+                        'inverse-primary': '#005ac2',
+                        secondary: '#ddb7ff',
+                        'on-secondary': '#490080',
+                        'secondary-container': '#6f00be',
+                        'on-secondary-container': '#d6a9ff',
+                        tertiary: '#c0c6db',
+                        'on-tertiary': '#293040',
+                        'tertiary-container': '#8a90a4',
+                        'on-tertiary-container': '#232a39',
+                        error: '#ffb4ab',
+                        'on-error': '#690005',
+                        'error-container': '#93000a',
+                        'on-error-container': '#ffdad6',
+                        'primary-fixed': '#d8e2ff',
+                        'primary-fixed-dim': '#adc6ff',
+                        'on-primary-fixed': '#001a42',
+                        'on-primary-fixed-variant': '#004395',
+                        'secondary-fixed': '#f0dbff',
+                        'secondary-fixed-dim': '#ddb7ff',
+                        'on-secondary-fixed': '#2c0051',
+                        'on-secondary-fixed-variant': '#6900b3',
+                        'tertiary-fixed': '#dce2f7',
+                        'tertiary-fixed-dim': '#c0c6db',
+                        'on-tertiary-fixed': '#141b2b',
+                        'on-tertiary-fixed-variant': '#404758',
+                        background: '#0f131d',
+                        'on-background': '#dfe2f1',
+                        'surface-variant': '#313540'
+                    },
+                    borderRadius: {
+                        'sm': '0.25rem',
+                        'DEFAULT': '0.5rem',
+                        'md': '0.75rem',
+                        'lg': '1.0rem',
+                        'xl': '1.5rem',
+                        'full': '9999px'
+                    },
+                    spacing: {
+                        'unit': '4px',
+                        'container-max': '1200px',
+                        'gutter': '24px',
+                        'margin-mobile': '20px',
+                        'margin-desktop': '64px',
+                        'section-gap': '128px'
+                    },
+                    fontFamily: {
+                        'display-lg': ['Geist', 'sans-serif'],
+                        'display-lg-mobile': ['Geist', 'sans-serif'],
+                        'headline-md': ['Geist', 'sans-serif'],
+                        'body-lg': ['Inter', 'sans-serif'],
+                        'body-md': ['Inter', 'sans-serif'],
+                        'label-mono': ['JetBrains Mono', 'monospace'],
+                        'label-caps': ['Inter', 'sans-serif']
+                    },
+                    fontSize: {
+                        'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '-0.04em', fontWeight: '700' }],
+                        'display-lg-mobile': ['40px', { lineHeight: '48px', letterSpacing: '-0.02em', fontWeight: '700' }],
+                        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '600' }],
+                        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0em', fontWeight: '400' }],
+                        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+                        'label-mono': ['14px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '500' }],
+                        'label-caps': ['12px', { lineHeight: '16px', letterSpacing: '0.1em', fontWeight: '700' }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="selection:bg-primary/30 selection:text-primary-fixed">
+
+    <!-- Top Navigation Bar -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b border-white/5 bg-surface/75 glass-panel">
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop h-20 flex justify-between items-center">
+            <!-- Brand Logo -->
+            <a href="#hero" class="font-headline-md text-headline-md font-bold tracking-tighter text-on-surface hover:opacity-85 transition-opacity">
+                HYELCHURI
+            </a>
+            
+            <!-- Desktop Navigation Anchors -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a class="nav-link font-body-md text-body-md text-on-surface-variant hover:text-primary transition-all duration-300" href="#about">About</a>
+                <a class="nav-link font-body-md text-body-md text-on-surface-variant hover:text-primary transition-all duration-300" href="#expertise">Expertise</a>
+                <a class="nav-link font-body-md text-body-md text-on-surface-variant hover:text-primary transition-all duration-300" href="#projects">Work</a>
+                <a class="nav-link font-body-md text-body-md text-on-surface-variant hover:text-primary transition-all duration-300" href="#contact">Contact</a>
+            </nav>
+            
+            <!-- CTA Trigger & Mobile Hamburger -->
+            <div class="flex items-center gap-4">
+                <a href="#contact" class="hidden sm:inline-block font-label-mono text-label-mono px-6 py-2.5 rounded-full border border-primary text-primary hover:bg-primary/10 transition-all active:scale-95 duration-300">
+                    Connect
+                </a>
+                <button id="mobile-menu-toggle" class="md:hidden p-2 text-on-surface hover:text-primary transition-colors focus:outline-none" aria-label="Toggle Navigation Menu">
+                    <span class="material-symbols-outlined text-3xl">menu</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer overlay panel -->
+    <div id="mobile-nav-panel" class="fixed inset-0 z-40 bg-surface-container-lowest/95 backdrop-blur-2xl transition-transform duration-500 translate-x-full md:hidden flex flex-col justify-center px-margin-mobile">
+        <!-- Close trigger -->
+        <button id="mobile-menu-close" class="absolute top-6 right-6 p-2 text-on-surface hover:text-primary transition-colors focus:outline-none" aria-label="Close Navigation Menu">
+            <span class="material-symbols-outlined text-4xl">close</span>
+        </button>
+        <!-- Nav link list -->
+        <nav class="flex flex-col gap-8 text-center">
+            <a class="mobile-nav-link font-display-lg text-display-lg-mobile text-on-surface hover:text-primary transition-colors" href="#about">About</a>
+            <a class="mobile-nav-link font-display-lg text-display-lg-mobile text-on-surface hover:text-primary transition-colors" href="#expertise">Expertise</a>
+            <a class="mobile-nav-link font-display-lg text-display-lg-mobile text-on-surface hover:text-primary transition-colors" href="#projects">Work</a>
+            <a class="mobile-nav-link font-display-lg text-display-lg-mobile text-on-surface hover:text-primary transition-colors" href="#contact">Contact</a>
+        </nav>
+        <div class="mt-16 flex justify-center">
+            <a href="#contact" class="mobile-nav-link font-label-mono text-label-mono px-10 py-4 rounded-full border border-primary text-primary hover:bg-primary/10 transition-all text-center w-full max-w-xs">
+                Connect
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="pt-20">
+
+        <!-- 1. Hero Section -->
+        <section id="hero" class="relative min-h-[90vh] flex items-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto overflow-hidden">
+            <!-- Canvas particle background & dynamic interactive constellation network -->
+            <div class="absolute top-0 right-0 w-full h-full -z-10 pointer-events-none opacity-40">
+                <div class="absolute top-1/4 right-[-10%] w-[600px] h-[600px] kinetic-gradient blur-3xl animate-pulse"></div>
+                <canvas class="w-full h-full opacity-35" id="hero-canvas"></canvas>
+            </div>
+            
+            <div class="w-full max-w-4xl relative z-10 py-12">
+                <p class="font-label-mono text-label-mono text-primary mb-6 flex items-center gap-2">
+                    <span class="w-8 h-[1px] bg-primary"></span>
+                    Portfolio 2026
+                </p>
+                <h1 class="font-display-lg text-5xl sm:text-6xl md:text-display-lg text-on-surface mb-3 tracking-tighter">
+                    Hrishit Yelchuri
+                </h1>
+                
+                <!-- Dynamic Interactive Rotating Typewriter Subtitle -->
+                <h2 class="font-display-lg text-3xl sm:text-4xl md:text-5xl text-primary opacity-90 mb-10 tracking-tight leading-tight min-h-[50px] md:min-h-[64px]">
+                    <span id="typewriter-text" class="gradient-text"></span>
+                </h2>
+                
+                <p class="font-body-lg text-lg sm:text-body-lg text-on-surface-variant max-w-2xl mb-14 leading-relaxed">
+                    Developing intelligent systems that bridge the gap between high-dimensional technical research and intuitive user experiences.
+                </p>
+                
+                <!-- CTA buttons -->
+                <div class="flex flex-wrap gap-5">
+                    <a href="#projects" class="group relative px-8 py-4 bg-primary text-on-primary font-label-caps text-label-caps rounded-xl overflow-hidden transition-transform active:scale-95 shadow-lg shadow-primary/10">
+                        <span class="relative z-10 flex items-center gap-2">
+                            View Projects 
+                            <span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-0.5">arrow_forward</span>
+                        </span>
+                        <div class="absolute inset-0 bg-gradient-to-r from-primary to-primary-container opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </a>
+                    <a href="#expertise" class="px-8 py-4 border border-outline-variant text-on-surface font-label-caps text-label-caps rounded-xl hover:border-primary transition-all hover:bg-white/5">
+                        Resume &amp; Arsenal
+                    </a>
+                    <a href="#contact" class="group flex items-center gap-2 px-6 py-4 text-on-surface font-label-caps text-label-caps hover:text-primary transition-colors">
+                        Contact
+                        <span class="material-symbols-outlined transition-transform group-hover:translate-x-1" data-icon="arrow_forward">arrow_forward</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Metadata Indicators -->
+            <div class="absolute bottom-10 left-margin-mobile md:left-margin-desktop flex gap-12 text-on-surface-variant/40 font-label-mono text-xs uppercase tracking-widest hidden sm:flex">
+                <div class="flex flex-col">
+                    <span>Availability</span>
+                    <span class="text-on-surface font-medium mt-1 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                        Open to Research
+                    </span>
+                </div>
+                <div class="flex flex-col">
+                    <span>Location</span>
+                    <span class="text-on-surface font-medium mt-1">Remote / Global</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. About Section -->
+        <section id="about" class="reveal-element py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start">
+                
+                <!-- Left Column: Story -->
+                <div class="md:col-span-7">
+                    <div class="inline-block px-4 py-1.5 bg-primary/10 border border-primary/20 rounded-full mb-8">
+                        <span class="font-label-mono text-xs text-primary uppercase tracking-wider">01. About Me</span>
+                    </div>
+                    <h3 class="font-headline-md text-2xl sm:text-headline-md text-on-surface mb-8 leading-tight">
+                        The convergence of <span class="text-primary font-bold">mathematical rigor</span> and <span class="text-secondary font-bold">human-centric design</span>.
+                    </h3>
+                    <div class="space-y-6 text-body-lg text-on-surface-variant leading-relaxed">
+                        <p>
+                            Alumnus of <span class="text-on-surface font-medium">IIT BHU</span>, my journey in technology began at the intersection of complex problem solving and data-driven insights. I believe that true innovation isn't just about building powerful models, but about making those models accessible and meaningful within a business ecosystem.
+                        </p>
+                        <p>
+                            My approach is defined by "Kinetic Precision"—a methodology where rapid iteration is balanced with deep technical scrutiny. Whether I'm architecting a neural pipeline or refining a product strategy, my goal is to create systems that feel natural, yet possess extraordinary capabilities.
+                        </p>
+                    </div>
+                    
+                    <!-- Tech Stack / Experience Mini-grid -->
+                    <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-8">
+                        <div>
+                            <span class="font-label-caps text-label-caps text-primary block mb-4 border-l-2 border-primary/40 pl-3">Core Ecosystem</span>
+                            <ul class="space-y-3 font-label-mono text-label-mono text-on-surface-variant/90">
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-primary rounded-full animate-ping"></span> PyTorch &amp; TensorFlow</li>
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-primary rounded-full"></span> LLM Orchestration</li>
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-primary rounded-full"></span> MLOps Infrastructure</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <span class="font-label-caps text-label-caps text-primary block mb-4 border-l-2 border-primary/40 pl-3">Strategy</span>
+                            <ul class="space-y-3 font-label-mono text-label-mono text-on-surface-variant/90">
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-primary rounded-full"></span> Product Roadmapping</li>
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-primary rounded-full"></span> Data-driven Growth</li>
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-primary rounded-full"></span> Systems Thinking</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Column: Interactive 3D Focus Cards -->
+                <div class="md:col-span-5 space-y-gutter mt-12 md:mt-0">
+                    
+                    <!-- Card 1: Neural Thinking -->
+                    <div class="interactive-tilt-card spotlight-card group relative p-8 rounded-xl bg-surface-container luminous-border transition-all duration-300 hover:shadow-[0_20px_45px_rgba(0,0,0,0.55)]">
+                        <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-6 text-primary transition-colors group-hover:bg-primary group-hover:text-on-primary">
+                            <span class="material-symbols-outlined text-3xl">psychology</span>
+                        </div>
+                        <h4 class="font-headline-md text-2xl text-on-surface mb-4">Neural Thinking</h4>
+                        <p class="font-body-md text-on-surface-variant opacity-80 leading-relaxed">
+                            Developing proprietary algorithms that mimic cognitive patterns, optimized for low-latency inference and high interpretability.
+                        </p>
+                        <div class="mt-8 flex flex-wrap gap-2 relative z-10">
+                            <span class="px-3 py-1 bg-surface-container-high rounded text-[10px] font-label-mono uppercase tracking-widest text-primary-fixed-dim">Deep Learning</span>
+                            <span class="px-3 py-1 bg-surface-container-high rounded text-[10px] font-label-mono uppercase tracking-widest text-primary-fixed-dim">RLHF</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 2: Systems Design -->
+                    <div class="interactive-tilt-card spotlight-card group relative p-8 rounded-xl bg-surface-container luminous-border transition-all duration-300 hover:shadow-[0_20px_45px_rgba(0,0,0,0.55)]">
+                        <div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center mb-6 text-secondary transition-colors group-hover:bg-secondary group-hover:text-on-secondary">
+                            <span class="material-symbols-outlined text-3xl">schema</span>
+                        </div>
+                        <h4 class="font-headline-md text-2xl text-on-surface mb-4">Systems Design</h4>
+                        <p class="font-body-md text-on-surface-variant opacity-80 leading-relaxed">
+                            Designing scalable, fault-tolerant architectures that serve as the backbone for next-generation AI-native applications.
+                        </p>
+                        <div class="mt-8 flex flex-wrap gap-2 relative z-10">
+                            <span class="px-3 py-1 bg-surface-container-high rounded text-[10px] font-label-mono uppercase tracking-widest text-secondary-fixed-dim">Cloud Native</span>
+                            <span class="px-3 py-1 bg-surface-container-high rounded text-[10px] font-label-mono uppercase tracking-widest text-secondary-fixed-dim">Kubernetes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Featured Visual Element (Mid-Page Visual Anchor) -->
+        <section class="reveal-element py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto overflow-hidden">
+            <div class="relative w-full aspect-[21/9] min-h-[300px] rounded-2xl overflow-hidden glass-panel luminous-border group">
+                <img alt="Abstract technical data visualization" class="w-full h-full object-cover grayscale opacity-30 group-hover:opacity-45 group-hover:scale-[1.02] transition-all duration-[1.5s]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsFihRr7e7cqfH3pnxTh43tbhjAwQUdQfG_lOrthdHSEafA9nwavBGR8cjSAurFsWSej2zEOTcbDqSSgoqQIpvH5iUaRxR0I7PSJpXCgx6hqIhdnQgpSuXETD9aelUk-fQkzMD8cMUGHsg_eKYqCPVsAiKr3uI8_jVwfUXMuV3SxVnW6QMM5qPR8Rd1iAHsXM2WNDfufr3u1f0JN_IzC5CAy_4Dn_7g5dgmiaPFGu8zehUAhkNkmXKnr5nLeH0PfEeHpmZqBqG9-8"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-80"></div>
+                <div class="absolute bottom-8 left-8 md:bottom-12 md:left-12 max-w-lg">
+                    <h5 class="font-headline-md text-xl md:text-2xl text-on-surface mb-2 font-bold tracking-tight">Bridge technical depth with business impact.</h5>
+                    <p class="font-body-md text-sm md:text-body-md text-on-surface-variant">Converting high-dimensional data into actionable product flywheels.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Expertise Section (Professional Path + Bento Arsenal) -->
+        <section id="expertise" class="reveal-element py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+            <!-- Section Header -->
+            <header class="mb-20">
+                <div class="inline-block px-4 py-1.5 bg-primary/10 border border-primary/20 rounded-full mb-6">
+                    <span class="font-label-mono text-xs text-primary uppercase tracking-wider">02. Expertise</span>
+                </div>
+                <h2 class="font-display-lg text-4xl sm:text-5xl md:text-display-lg text-on-surface mb-4 tracking-tighter">The Kinetic Portfolio</h2>
+                <p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
+                    Bridging the gap between high-performance engineering and strategic product vision through data-driven architectures.
+                </p>
+            </header>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+                
+                <!-- Left: Professional Timeline -->
+                <section class="lg:col-span-7">
+                    <div class="flex items-center gap-4 mb-12">
+                        <span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">work</span>
+                        <h3 class="font-headline-md text-2xl sm:text-headline-md text-on-surface">Professional Path</h3>
+                    </div>
+                    
+                    <div class="relative pl-8 border-l border-outline-variant/30 space-y-16">
+                        
+                        <!-- Timeline Milestone: HiLabs -->
+                        <div class="relative group">
+                            <!-- Glowing pulsing dot -->
+                            <div class="absolute -left-[41px] top-2 w-5 h-5 rounded-full bg-primary border-4 border-background shadow-[0_0_15px_rgba(173,198,255,0.6)] transition-transform group-hover:scale-125 duration-300 animate-pulse"></div>
+                            
+                            <div class="space-y-4">
+                                <div class="flex flex-wrap items-baseline justify-between gap-3">
+                                    <h4 class="font-headline-md text-2xl text-on-surface group-hover:text-primary transition-colors">HiLabs</h4>
+                                    <span class="font-label-mono text-xs text-primary bg-primary/10 px-3.5 py-1 rounded-full border border-primary/20">Present — 2022</span>
+                                </div>
+                                <h5 class="font-body-lg text-body-lg text-primary font-bold">Product Management / Data Science</h5>
+                                
+                                <div class="interactive-tilt-card spotlight-card p-6 rounded-xl bg-surface-container-low luminous-border transition-all duration-300 group-hover:bg-surface-container shadow-md">
+                                    <p class="font-body-md text-body-md text-on-surface-variant mb-6 leading-relaxed">
+                                        Spearheading health-data processing engines and Python-based architectures to optimize clinical data pipelines for major healthcare payers.
+                                    </p>
+                                    <ul class="space-y-4 relative z-10">
+                                        <li class="flex gap-4 items-start">
+                                            <span class="material-symbols-outlined text-primary mt-1" style="font-size: 20px;">analytics</span>
+                                            <p class="font-body-md text-body-md text-on-surface/90">Engineered automated provider data reconciliation tools, reducing processing latency by 40% using advanced Python multiprocessing.</p>
+                                        </li>
+                                        <li class="flex gap-4 items-start">
+                                            <span class="material-symbols-outlined text-primary mt-1" style="font-size: 20px;">hub</span>
+                                            <p class="font-body-md text-body-md text-on-surface/90">Architected a scalable NLP framework for extracting clinical insights from unstructured medical records with 94% precision.</p>
+                                        </li>
+                                        <li class="flex gap-4 items-start">
+                                            <span class="material-symbols-outlined text-primary mt-1" style="font-size: 20px;">strategy</span>
+                                            <p class="font-body-md text-body-md text-on-surface/90">Collaborated with engineering leads to define the roadmap for AI-driven anomaly detection in claims adjudication.</p>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Timeline Milestone: Previous Engagement -->
+                        <div class="relative group opacity-65 hover:opacity-100 transition-opacity duration-300">
+                            <!-- Milestone indicator dot -->
+                            <div class="absolute -left-[41px] top-2 w-5 h-5 rounded-full bg-outline-variant border-4 border-background transition-transform group-hover:scale-125 group-hover:bg-primary duration-300"></div>
+                            
+                            <div class="space-y-3">
+                                <div class="flex flex-wrap items-baseline justify-between gap-3">
+                                    <h4 class="font-body-lg text-lg font-bold text-on-surface">Previous Engagement</h4>
+                                    <span class="font-label-mono text-xs text-on-surface-variant bg-surface-container-high px-3.5 py-1 rounded-full">2021 — 2022</span>
+                                </div>
+                                <h5 class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Systems Analyst &amp; Backend Engineer</h5>
+                                <div class="p-5 rounded-xl bg-surface-container-lowest/40 border border-outline-variant/10">
+                                    <p class="font-body-md text-body-md text-on-surface-variant">Systems Analyst and Backend Optimization for large-scale data migrations, executing pipeline optimizations and schema refactorings.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Right: Bento Grid Technical Arsenal -->
+                <section class="lg:col-span-5">
+                    <div class="flex items-center gap-4 mb-12">
+                        <span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">terminal</span>
+                        <h3 class="font-headline-md text-2xl sm:text-headline-md text-on-surface">Technical Arsenal</h3>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        
+                        <!-- Bento Grid Tile 1: AI / Data Science -->
+                        <div class="interactive-tilt-card spotlight-card col-span-2 p-6 rounded-xl bg-surface-container-high border border-white/5 space-y-4 transition-all duration-300 luminous-border">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary text-xl">memory</span>
+                                <span class="font-label-caps text-label-caps text-on-surface-variant">AI / DATA SCIENCE</span>
+                            </div>
+                            <div class="flex flex-wrap gap-2 relative z-10">
+                                <span class="font-label-mono text-xs bg-surface-container-highest px-3 py-1.5 rounded text-primary">Python (Expert)</span>
+                                <span class="font-label-mono text-xs bg-surface-container-highest px-3 py-1.5 rounded">PyTorch</span>
+                                <span class="font-label-mono text-xs bg-surface-container-highest px-3 py-1.5 rounded">Pandas</span>
+                                <span class="font-label-mono text-xs bg-surface-container-highest px-3 py-1.5 rounded">Scikit-learn</span>
+                                <span class="font-label-mono text-xs bg-surface-container-highest px-3 py-1.5 rounded">NLP</span>
+                                <span class="font-label-mono text-xs bg-surface-container-highest px-3 py-1.5 rounded">Generative AI</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Bento Grid Tile 2: Engineering -->
+                        <div class="interactive-tilt-card spotlight-card p-6 rounded-xl bg-surface-container border border-white/5 space-y-4 transition-all duration-300 luminous-border">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary text-xl">architecture</span>
+                                <span class="font-label-caps text-label-caps text-on-surface-variant">ENGINEERING</span>
+                            </div>
+                            <div class="flex flex-col gap-2 font-label-mono text-xs text-on-surface/90 relative z-10">
+                                <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 bg-primary rounded-full"></span> PostgreSQL</span>
+                                <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 bg-primary rounded-full"></span> Docker</span>
+                                <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 bg-primary rounded-full"></span> AWS Cloud</span>
+                                <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 bg-primary rounded-full"></span> Redis</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Bento Grid Tile 3: Product -->
+                        <div class="interactive-tilt-card spotlight-card p-6 rounded-xl bg-surface-container border border-white/5 space-y-4 transition-all duration-300 luminous-border">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary text-xl">dashboard</span>
+                                <span class="font-label-caps text-label-caps text-on-surface-variant">PRODUCT</span>
+                            </div>
+                            <div class="flex flex-col gap-2 font-label-mono text-xs text-on-surface/90 relative z-10">
+                                <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 bg-primary rounded-full"></span> Roadmapping</span>
+                                <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 bg-primary rounded-full"></span> Agile/Scrum</span>
+                                <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 bg-primary rounded-full"></span> User Metrics</span>
+                                <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 bg-primary rounded-full"></span> Stakeholder</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Bento Grid Tile 4: Business (Featured card) -->
+                        <div class="interactive-tilt-card col-span-2 p-6 rounded-xl bg-primary-container/10 border border-primary/20 space-y-4 group overflow-hidden relative transition-all duration-300 hover:shadow-[0_8px_20px_rgba(0,0,0,0.5)]">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary text-xl">monitoring</span>
+                                <span class="font-label-caps text-label-caps text-on-surface">BUSINESS</span>
+                            </div>
+                            <p class="font-body-md text-sm md:text-body-md text-on-surface-variant pr-12 leading-relaxed">
+                                Leveraging data for strategic growth, market analysis, and healthcare domain optimization.
+                            </p>
+                            <span class="material-symbols-outlined absolute -right-4 -bottom-4 text-8xl opacity-[0.04] text-primary group-hover:rotate-12 group-hover:scale-110 transition-all duration-700">trending_up</span>
+                        </div>
+                    </div>
+                    
+                    <!-- High-tech grid status panel -->
+                    <div class="interactive-tilt-card spotlight-card mt-8 rounded-xl overflow-hidden aspect-video relative group luminous-border">
+                        <img alt="Technical Grid Visualization" class="w-full h-full object-cover grayscale brightness-[0.35] group-hover:scale-[1.03] transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoHboB7x3TkGXpPVCDYgJE31WhrvNln64Hze30Hd0U8DVZPfS0c_8h2tBOtdNpEBRNDXZsJ_XR095x64kwb_5HKTvOaQ3h8FaGERzCyutazTAoZB9iYmHwg2Fje1TJTbLR1WFCaJAArDAkVZkqDd0tnVGX52a8S9f1R83Q0VqU1KVnxeupG6F_iqBGrv1zw78nqyH6ZIERJ_kJjhkcXDi91pio8b-iXQwxCv45WL59yaDs3PHElPXMlUZptsmuRucPWzQ2KfqygTU"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 z-10">
+                            <div class="font-label-mono text-xs text-primary flex items-center gap-2 bg-surface/85 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-primary/20">
+                                <span class="block w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span>
+                                System Health: Optimized
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <!-- 5. Featured Projects / Case Studies Section -->
+        <section id="projects" class="reveal-element py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+            <!-- Section Header -->
+            <div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <div class="inline-block px-4 py-1.5 bg-primary/10 border border-primary/20 rounded-full mb-6">
+                        <span class="font-label-mono text-xs text-primary uppercase tracking-wider">03. Case Studies</span>
+                    </div>
+                    <h2 class="font-display-lg text-4xl sm:text-5xl md:text-display-lg text-on-surface mb-4 tracking-tighter">Featured Projects</h2>
+                    <div class="h-1 w-24 bg-primary rounded-full"></div>
+                </div>
+                
+                <!-- Sleek Interactive Category Filter Tabs -->
+                <div class="flex flex-wrap gap-2 font-label-mono text-xs bg-surface-container-low p-1.5 rounded-xl border border-white/5 glass-panel">
+                    <button onclick="filterProjects('all', this)" class="filter-tab px-4 py-2 rounded-lg bg-primary text-on-primary font-bold transition-all duration-300">All</button>
+                    <button onclick="filterProjects('ai', this)" class="filter-tab px-4 py-2 rounded-lg text-on-surface-variant hover:text-on-surface transition-all duration-300">AI &amp; Vision</button>
+                    <button onclick="filterProjects('systems', this)" class="filter-tab px-4 py-2 rounded-lg text-on-surface-variant hover:text-on-surface transition-all duration-300">Systems &amp; Go</button>
+                    <button onclick="filterProjects('web', this)" class="filter-tab px-4 py-2 rounded-lg text-on-surface-variant hover:text-on-surface transition-all duration-300">Eco-Tech &amp; Web</button>
+                </div>
+            </div>
+            
+            <!-- Bento Layout for Projects -->
+            <div class="relative flex flex-col gap-12">
+                
+                <!-- Project 1: Visual Question Answering (Full Width Layout) -->
+                <article data-category="ai" class="project-card luminous-border bg-surface-container rounded-xl overflow-hidden flex flex-col lg:flex-row transition-all duration-500 hover:shadow-[0_20px_45px_rgba(0,0,0,0.55)] group">
+                    <div class="w-full lg:w-1/2 h-[300px] lg:h-[480px] overflow-hidden relative">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[1.5s]" alt="AI Visual Question Answering analytics view" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYUyIwpvWdGt1xK92yaGMliKGNTfwnZRz-o81KBrLPx6zMN7FVwOeokb6JzUKxTfXx3G0N3pWlnJp6S24MuN17t-a7boX1ekWhCI6lprXlL6mWWWKFLauFvARkOofOAWMHsgCBW-TVHLr4ShQ3sSGJhiWuB9lsGv7zCIPWJYbbZzN7qYq9BSA4hl5-wy4XPdhNWee78WLhQyi56m8Wv31sLetWMB2M9vtcXzevrzhrjLeJZkblDuY5xMU0xFPOm_pgq4GxQF6sEhE"/>
+                        <div class="absolute inset-0 bg-gradient-to-r from-surface-container via-transparent to-transparent opacity-30"></div>
+                    </div>
+                    <div class="w-full lg:w-1/2 p-8 md:p-12 flex flex-col justify-center border-t lg:border-t-0 lg:border-l border-outline-variant/10">
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="bg-surface-variant px-3 py-1 rounded font-label-mono text-xs text-primary">PyTorch</span>
+                            <span class="bg-surface-variant px-3 py-1 rounded font-label-mono text-xs text-primary">Transformers</span>
+                            <span class="bg-surface-variant px-3 py-1 rounded font-label-mono text-xs text-primary">Computer Vision</span>
+                        </div>
+                        <h3 class="font-headline-md text-2xl md:text-headline-md mb-6 text-on-surface">Visual Question Answering</h3>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="font-label-caps text-label-caps text-primary/70 mb-1">PROBLEM</h4>
+                                <p class="font-body-md text-body-md text-on-surface-variant">Traditional vision models lacked the semantic depth to answer nuanced natural language queries about spatial relationships and object intent within static imagery.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-label-caps text-label-caps text-primary/70 mb-1">APPROACH</h4>
+                                <p class="font-body-md text-body-md text-on-surface-variant">Implemented a multi-modal transformer architecture with cross-attention layers to fuse visual embeddings and linguistic tokens into a unified latent space.</p>
+                            </div>
+                            <div class="pt-2">
+                                <h4 class="font-label-caps text-label-caps text-secondary mb-1">OUTCOME</h4>
+                                <p class="font-body-md text-body-md text-secondary font-medium italic">Achieved a 12% improvement in accuracy on the VQA v2.0 benchmark compared to existing baseline models.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Project 2 & 3: 2-Column Grid Layout -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    
+                    <!-- Project 2: Network Intelligence Platform -->
+                    <article data-category="systems" class="project-card luminous-border bg-surface-container rounded-xl overflow-hidden flex flex-col transition-all duration-500 hover:shadow-[0_20px_45px_rgba(0,0,0,0.55)] group">
+                        <div class="h-[260px] overflow-hidden relative">
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[1.5s]" alt="Network intelligence console analytics" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDd_qmJ3vcROVf__MmmQbuWI-T2MgLwCdKNJZ6q8jWhPHOHXZ1AXxI9osM6nRsySsV-0-3i1TnoTkA754qnDpO2PLELjcZ2GIb7McZGKUg0Ib8_n1jRm8PiyTXXnRxxOSmZbrtr-_tNvepOKjPkmM1Q9lXeCFsJqEghIyIKQKu8SGBEQia3V0JxWSnotztydlcTdyRr4OHopWaDyU5RT84gVe3Ig-ZQCepCvRDrdFt5Dj_k0dulf6BtKg3wX16sleIUWI81XKz58uw"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-40"></div>
+                        </div>
+                        <div class="p-8 border-t border-outline-variant/10 flex-grow flex flex-col justify-between">
+                            <div>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span class="bg-surface-variant px-3 py-1 rounded font-label-mono text-xs text-primary">Go</span>
+                                    <span class="bg-surface-variant px-3 py-1 rounded font-label-mono text-xs text-primary">gRPC</span>
+                                    <span class="bg-surface-variant px-3 py-1 rounded font-label-mono text-xs text-primary">React</span>
+                                </div>
+                                <h3 class="font-headline-md text-2xl mb-4 text-on-surface">Network Intelligence</h3>
+                                <div class="space-y-4 text-body-md text-on-surface-variant/90 leading-relaxed mb-6">
+                                    <p><strong class="text-on-surface">Problem:</strong> Monitoring decentralized network clusters at scale created massive data bottlenecks and latency in anomaly detection.</p>
+                                    <p><strong class="text-on-surface">Approach:</strong> Built a distributed agent system in Go using gRPC for low-latency telemetry and an eBPF-based packet analyzer for real-time insights.</p>
+                                </div>
+                            </div>
+                            <div class="pt-4 border-t border-outline-variant/10">
+                                <p class="font-body-md text-secondary font-medium italic">Scaled to support 10k+ concurrent nodes with sub-second alerting.</p>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <!-- Project 3: Leaf Eco-Monitoring -->
+                    <article data-category="web" class="project-card luminous-border bg-surface-container rounded-xl overflow-hidden flex flex-col transition-all duration-500 hover:shadow-[0_20px_45px_rgba(0,0,0,0.55)] group">
+                        <div class="h-[260px] overflow-hidden relative">
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[1.5s]" alt="Leaf ecological tracking interface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAb7gx9IeTsHkGpNjJ-n-7ZiPl12YJZEG2IOx-UPk2BBbsjlzuTpkfZrBX5DsREDJ3ukeCxn-exDtbjkfuBC5Ot2JB0h7wdAHqI5PHTGyF37FilDGSqFPB-ML6fCpDdXntq9SubcjpiCsC65jF1OuUQgQREWsazS0NCWtRNCKLf7gq_w2tZbkQrDQU7Xxs40TFehzf9nEaPhp9v6AV-ubTlq_7ZfE4VWagXytW7b_bW_2Z_NGp20dHDJxigtmH6wQ3fyVkV0RlcM3k"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-40"></div>
+                        </div>
+                        <div class="p-8 border-t border-outline-variant/10 flex-grow flex flex-col justify-between">
+                            <div>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span class="bg-surface-variant px-3 py-1 rounded font-label-mono text-xs text-primary">Next.js</span>
+                                    <span class="bg-surface-variant px-3 py-1 rounded font-label-mono text-xs text-primary">TypeScript</span>
+                                    <span class="bg-surface-variant px-3 py-1 rounded font-label-mono text-xs text-primary">Tailwind</span>
+                                </div>
+                                <h3 class="font-headline-md text-2xl mb-4 text-on-surface">Leaf: Eco-Monitoring</h3>
+                                <div class="space-y-4 text-body-md text-on-surface-variant/90 leading-relaxed mb-6">
+                                    <p><strong class="text-on-surface">Problem:</strong> Individual carbon footprint tracking often felt disconnected and lacked actionable, localized environmental data.</p>
+                                    <p><strong class="text-on-surface">Approach:</strong> Developed a responsive web app integrating real-time IoT air quality sensors with a gamified carbon reduction roadmap.</p>
+                                </div>
+                            </div>
+                            <div class="pt-4 border-t border-outline-variant/10">
+                                <p class="font-body-md text-secondary font-medium italic">Onboarded 5,000+ users with a 40% retention rate over 6 months.</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Call To Action (Let's build something legendary) -->
+        <section id="contact" class="reveal-element max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-gap">
+            <div class="relative bg-surface-container rounded-3xl p-8 sm:p-12 md:p-24 overflow-hidden border border-primary/20">
+                <!-- Background Glowing Decorations -->
+                <div class="absolute -top-24 -right-24 w-96 h-96 bg-primary/10 rounded-full blur-[100px] pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-secondary-container/10 rounded-full blur-[100px] pointer-events-none"></div>
+                
+                <div class="relative z-10 max-w-4xl mx-auto flex flex-col lg:flex-row gap-12 items-center">
+                    
+                    <!-- Left: Header text -->
+                    <div class="w-full lg:w-1/2 text-center lg:text-left">
+                        <h2 class="font-display-lg text-4xl sm:text-5xl md:text-display-lg mb-8 tracking-tighter leading-none">
+                            Let's build something <span class="gradient-text">legendary</span>.
+                        </h2>
+                        <p class="font-body-lg text-body-lg text-on-surface-variant mb-8 leading-relaxed max-w-md mx-auto lg:mx-0">
+                            I'm currently open to new technical challenges and collaborative ventures in AI, distributed systems, and design-centric software. Let's discuss your roadmap.
+                        </p>
+                        
+                        <!-- Developer Retro Console Log Terminal (Recruiter Highlight) -->
+                        <div class="bg-black/40 border border-outline-variant/20 rounded-xl p-4 font-label-mono text-[11px] text-primary-fixed-dim/75 text-left h-36 flex flex-col justify-between shadow-inner glass-panel max-w-md mx-auto lg:mx-0">
+                            <div class="flex items-center justify-between border-b border-white/5 pb-2 mb-2">
+                                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-primary"></span> console.log</span>
+                                <span class="text-on-surface-variant/40">v1.0.0-prod</span>
+                            </div>
+                            <div id="console-stream" class="flex-grow space-y-1 overflow-y-auto leading-relaxed h-20 scrollbar-none">
+                                <div class="text-emerald-500/80">&gt; [SYS]: Kernel initialized...</div>
+                                <div class="text-on-surface-variant/50">&gt; [SYS]: Portfolio active at /index.html</div>
+                                <div class="text-primary-fixed-dim/80">&gt; [SYS]: Ready to compile communication stream.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right: Styled Interactive Contact Form -->
+                    <div class="w-full lg:w-1/2 bg-surface-container-lowest/80 border border-outline-variant/20 p-8 rounded-2xl glass-panel relative">
+                        <form id="contact-form" class="space-y-5" onsubmit="handleFormSubmit(event)">
+                            <div>
+                                <label for="name" class="font-label-caps text-xs text-on-surface-variant uppercase tracking-wider block mb-2">Name</label>
+                                <input type="text" id="name" required class="w-full px-4 py-3 bg-[#030712] border border-outline-variant/35 rounded-lg text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md transition-colors" placeholder="Your Name" oninput="logToConsole('Staging sender name details...')"/>
+                            </div>
+                            
+                            <div>
+                                <label for="email" class="font-label-caps text-xs text-on-surface-variant uppercase tracking-wider block mb-2">Email Address</label>
+                                <input type="email" id="email" required class="w-full px-4 py-3 bg-[#030712] border border-outline-variant/35 rounded-lg text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md transition-colors" placeholder="your@email.com" oninput="logToConsole('Validating connection path channels...')"/>
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="font-label-caps text-xs text-on-surface-variant uppercase tracking-wider block mb-2">Message</label>
+                                <textarea id="message" rows="4" required class="w-full px-4 py-3 bg-[#030712] border border-outline-variant/35 rounded-lg text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md transition-colors resize-none" placeholder="Let's build something..." oninput="logToConsole('Typing message payload... ready to stream')"></textarea>
+                            </div>
+                            
+                            <!-- Submit Button -->
+                            <button type="submit" id="submit-btn" class="w-full bg-primary text-on-primary font-label-caps py-4 rounded-xl shadow-lg shadow-primary/10 transition-all hover:opacity-90 active:scale-[0.98] flex items-center justify-center gap-2">
+                                Send Message
+                                <span class="material-symbols-outlined text-lg">send</span>
+                            </button>
+                        </form>
+                        
+                        <!-- Success Status Toast Overlay -->
+                        <div id="success-message" class="hidden absolute inset-0 bg-surface-container-lowest/95 rounded-2xl flex flex-col justify-center items-center p-8 text-center transition-all duration-300">
+                            <span class="material-symbols-outlined text-primary text-6xl mb-4 animate-bounce">check_circle</span>
+                            <h3 class="font-headline-md text-2xl text-on-surface mb-2">Message Transmitted</h3>
+                            <p class="font-body-md text-on-surface-variant max-w-xs">Connecting with your cognitive layers. I will reach back to you shortly.</p>
+                            <button onclick="resetContactForm()" class="mt-8 font-label-mono text-xs text-primary underline hover:text-white transition-colors">Send Another</button>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Unified Footer -->
+    <footer class="bg-background border-t border-outline-variant/10 w-full">
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-gap flex flex-col md:flex-row justify-between items-center gap-8">
+            
+            <!-- Left Branding -->
+            <div class="flex flex-col gap-2 items-center md:items-start text-center md:text-left">
+                <a href="#hero" class="font-headline-md text-headline-md text-primary font-bold tracking-tighter hover:opacity-85 transition-opacity">HYELCHURI</a>
+                <p class="font-label-mono text-xs text-on-surface-variant">© 2026 Hrishit Yelchuri. Built for the AI Era.</p>
+            </div>
+            
+            <!-- Right Social Links -->
+            <div class="flex flex-wrap justify-center gap-8">
+                <a class="font-label-mono text-sm text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100" href="https://github.com/Hrishitcodethis" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a class="font-label-mono text-sm text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100" href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a class="font-label-mono text-sm text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100" href="https://researchgate.net" target="_blank" rel="noopener noreferrer">ResearchGate</a>
+                <a class="font-label-mono text-sm text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100" href="mailto:hrishityelchuri2017@gmail.com">Email</a>
+            </div>
+            
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // 1. Mobile Menu Open/Close Panel Toggle
+        const menuToggle = document.getElementById('mobile-menu-toggle');
+        const menuClose = document.getElementById('mobile-menu-close');
+        const mobilePanel = document.getElementById('mobile-nav-panel');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function openMobileMenu() {
+            mobilePanel.classList.remove('translate-x-full');
+            document.body.style.overflow = 'hidden'; // prevent underlying page scrolling
+        }
+
+        function closeMobileMenu() {
+            mobilePanel.classList.add('translate-x-full');
+            document.body.style.overflow = '';
+        }
+
+        menuToggle.addEventListener('click', openMobileMenu);
+        menuClose.addEventListener('click', closeMobileMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', closeMobileMenu));
+
+        // 2. Active Section Scroll Spy & Nav Highlighting
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('section[id]');
+        const header = document.querySelector('header');
+
+        function highlightNav() {
+            let currentSectionId = '';
+            
+            // Add background shadows and reduce padding on nav header during scroll
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-xl', 'py-1');
+                header.classList.remove('py-0');
+            } else {
+                header.classList.remove('shadow-xl', 'py-1');
+            }
+
+            // Find current active section
+            sections.forEach(sec => {
+                const secTop = sec.offsetTop - 120;
+                const secHeight = sec.offsetHeight;
+                if (window.scrollY >= secTop && window.scrollY < secTop + secHeight) {
+                    currentSectionId = sec.getAttribute('id');
+                }
+            });
+
+            // Adjust navigation highlighting
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                if (href === `#${currentSectionId}`) {
+                    link.classList.add('text-primary', 'font-bold');
+                    link.classList.remove('text-on-surface-variant');
+                } else {
+                    link.classList.remove('text-primary', 'font-bold');
+                    link.classList.add('text-on-surface-variant');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', highlightNav);
+        window.addEventListener('load', highlightNav);
+
+        // 3. Scroll Reveal Animation triggers
+        const revealElements = document.querySelectorAll('.reveal-element');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Stop observing once active to make the load visual permanent
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.08,
+            rootMargin: '0px 0px -40px 0px' 
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // 4. Hero Background Canvas particle flow animation (Dynamic Mouse Constellation)
+        const canvas = document.getElementById('hero-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        let width, height;
+        let particles = [];
+        let mouse = { x: null, y: null, active: false };
+
+        function initCanvas() {
+            width = canvas.width = canvas.offsetWidth;
+            height = canvas.height = canvas.offsetHeight;
+            particles = [];
+            // Create particle floaters matching deep-space styling
+            for(let i = 0; i < 70; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    size: Math.random() * 2 + 0.8,
+                    speedX: (Math.random() - 0.5) * 0.45,
+                    speedY: (Math.random() - 0.5) * 0.45,
+                    alpha: Math.random() * 0.4 + 0.15
+                });
+            }
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, width, height);
+            
+            // Draw particle nodes and dynamic lines
+            particles.forEach((p, idx) => {
+                p.x += p.speedX;
+                p.y += p.speedY;
+
+                // Bounce borders wrapping around the canvas area
+                if(p.x < 0) p.x = width;
+                if(p.x > width) p.x = 0;
+                if(p.y < 0) p.y = height;
+                if(p.y > height) p.y = 0;
+
+                ctx.fillStyle = `rgba(173, 198, 255, ${p.alpha})`;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Dynamic Constellation Logic: Draw lines between close particles
+                for (let j = idx + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const dx = p.x - p2.x;
+                    const dy = p.y - p2.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 100) {
+                        const opacity = (1 - dist / 100) * 0.12;
+                        ctx.strokeStyle = `rgba(173, 198, 255, ${opacity})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.stroke();
+                    }
+                }
+
+                // Interactive Mouse Constellation: Connect particles close to mouse cursor
+                if (mouse.active && mouse.x !== null) {
+                    const mdx = p.x - mouse.x;
+                    const mdy = p.y - mouse.y;
+                    const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
+
+                    if (mdist < 180) {
+                        const mOpacity = (1 - mdist / 180) * 0.18;
+                        ctx.strokeStyle = `rgba(173, 198, 255, ${mOpacity})`;
+                        ctx.lineWidth = 0.6;
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.stroke();
+                    }
+                }
+            });
+            requestAnimationFrame(animateCanvas);
+        }
+
+        window.addEventListener('resize', initCanvas);
+        window.addEventListener('mousemove', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            mouse.x = e.clientX - rect.left;
+            mouse.y = e.clientY - rect.top;
+            mouse.active = true;
+        });
+        window.addEventListener('mouseleave', () => {
+            mouse.active = false;
+        });
+
+        initCanvas();
+        animateCanvas();
+
+        // 5. Interactive 3D Parallax Card Tilt & Spotlight Glow Effect
+        const tiltCards = document.querySelectorAll('.interactive-tilt-card');
+        tiltCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                // Set custom properties for spotlight gradient track
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+                
+                // Tilt logic calculations
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -6; // max 6 degrees
+                const rotateY = ((x - centerX) / centerX) * 6; // max 6 degrees
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                card.style.zIndex = '10';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+                card.style.zIndex = '';
+            });
+        });
+
+        // 6. Dynamic Typewriter Subtitle Text Effect
+        const typewriterSpan = document.getElementById('typewriter-text');
+        const phrases = [
+            "Product Management",
+            "Artificial Intelligence",
+            "Data Science",
+            "High-Performance Systems"
+        ];
+        let phraseIdx = 0;
+        let charIdx = 0;
+        let isDeleting = false;
+        let typingSpeed = 90;
+
+        function typeEffect() {
+            const currentPhrase = phrases[phraseIdx];
+            
+            if (isDeleting) {
+                typewriterSpan.textContent = currentPhrase.substring(0, charIdx - 1);
+                charIdx--;
+                typingSpeed = 40; // delete faster
+            } else {
+                typewriterSpan.textContent = currentPhrase.substring(0, charIdx + 1);
+                charIdx++;
+                typingSpeed = 90; // standard type speed
+            }
+
+            if (!isDeleting && charIdx === currentPhrase.length) {
+                isDeleting = true;
+                typingSpeed = 1800; // pause at end of word
+            } else if (isDeleting && charIdx === 0) {
+                isDeleting = false;
+                phraseIdx = (phraseIdx + 1) % phrases.length;
+                typingSpeed = 300; // pause before next word typing
+            }
+
+            setTimeout(typeEffect, typingSpeed);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(typeEffect, 500);
+        });
+
+        // 7. Interactive Projects Filtering
+        function filterProjects(category, tabBtn) {
+            const projectCards = document.querySelectorAll('.project-card');
+            const filterTabs = document.querySelectorAll('.filter-tab');
+            
+            // Highlight clicked tab button
+            filterTabs.forEach(tab => {
+                tab.classList.remove('bg-primary', 'text-on-primary', 'font-bold');
+                tab.classList.add('text-on-surface-variant');
+            });
+            tabBtn.classList.add('bg-primary', 'text-on-primary', 'font-bold');
+            tabBtn.classList.remove('text-on-surface-variant');
+
+            // Apply filter classes
+            projectCards.forEach(card => {
+                const cardCat = card.getAttribute('data-category');
+                if (category === 'all' || cardCat === category) {
+                    card.classList.remove('hidden-card');
+                    card.style.position = '';
+                    card.style.visibility = 'visible';
+                } else {
+                    card.classList.add('hidden-card');
+                    setTimeout(() => {
+                        if (card.classList.contains('hidden-card')) {
+                            card.style.position = 'absolute';
+                            card.style.visibility = 'hidden';
+                        }
+                    }, 400); // match transition timing
+                }
+            });
+        }
+
+        // 8. Retro Console Log Stream Interactive validation
+        const consoleStream = document.getElementById('console-stream');
+        function logToConsole(message) {
+            const newLog = document.createElement('div');
+            newLog.className = 'text-primary-fixed-dim/80';
+            
+            // Format time stamp
+            const time = new Date();
+            const timeStr = `${time.getHours().toString().padStart(2,'0')}:${time.getMinutes().toString().padStart(2,'0')}:${time.getSeconds().toString().padStart(2,'0')}`;
+            
+            newLog.innerHTML = `&gt; [${timeStr}] ${message}`;
+            consoleStream.appendChild(newLog);
+            consoleStream.scrollTop = consoleStream.scrollHeight; // auto scroll bottom
+        }
+
+        // 9. Interactive Form submit handling
+        const contactForm = document.getElementById('contact-form');
+        const successOverlay = document.getElementById('success-message');
+        const submitBtn = document.getElementById('submit-btn');
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            // Simple visual loading state during submit trigger
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `Transmitting <span class="material-symbols-outlined text-lg animate-spin">sync</span>`;
+            logToConsole('TRANSMITTING PAYLOAD: Encoding secure payload stream...');
+            
+            setTimeout(() => {
+                // Show gorgeous success overlay toast
+                successOverlay.classList.remove('hidden');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `Send Message <span class="material-symbols-outlined text-lg">send</span>`;
+                logToConsole('STATUS: Stream received! Session connected.');
+            }, 1200);
+        }
+
+        function resetContactForm() {
+            contactForm.reset();
+            successOverlay.classList.add('hidden');
+            logToConsole('Session reset. Ready for new transaction stream.');
+        }
+    </script>
+</body>
+</html>

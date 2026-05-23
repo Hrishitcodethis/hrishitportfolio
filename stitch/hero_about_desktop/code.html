@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HYELCHURI | Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Geist is a high-end font, using Inter/JetBrains as fallback if not locally loaded, but defining Geist style via theme -->
+<style>
+        @font-face {
+            font-family: 'Geist';
+            src: url('https://cdn.jsdelivr.net/npm/geist-font@1.1.0/fonts/geist-sans/Geist-Medium.woff2') format('woff2');
+            font-weight: 500;
+        }
+        @font-face {
+            font-family: 'Geist';
+            src: url('https://cdn.jsdelivr.net/npm/geist-font@1.1.0/fonts/geist-sans/Geist-Bold.woff2') format('woff2');
+            font-weight: 700;
+        }
+        
+        body {
+            background-color: #0f131d;
+            color: #dfe2f1;
+            overflow-x: hidden;
+        }
+
+        .kinetic-gradient {
+            background: radial-gradient(circle at 50% 50%, rgba(173, 198, 255, 0.1) 0%, rgba(15, 19, 29, 0) 70%);
+        }
+
+        .luminous-border {
+            position: relative;
+        }
+
+        .luminous-border::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(to bottom right, rgba(173, 198, 255, 0.2), rgba(173, 198, 255, 0.05));
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            -webkit-mask-composite: destination-out;
+            pointer-events: none;
+        }
+
+        .glass-panel {
+            backdrop-filter: blur(12px) saturate(180%);
+            -webkit-backdrop-filter: blur(12px) saturate(180%);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary": "#002e6a",
+                      "tertiary-fixed-dim": "#c0c6db",
+                      "outline": "#8c909f",
+                      "secondary-container": "#6f00be",
+                      "tertiary": "#c0c6db",
+                      "on-error-container": "#ffdad6",
+                      "surface-dim": "#0f131d",
+                      "on-tertiary-fixed": "#141b2b",
+                      "inverse-primary": "#005ac2",
+                      "surface-container-high": "#262a35",
+                      "on-secondary-container": "#d6a9ff",
+                      "on-primary-fixed": "#001a42",
+                      "surface-container-low": "#171b26",
+                      "outline-variant": "#424754",
+                      "background": "#0f131d",
+                      "on-error": "#690005",
+                      "error-container": "#93000a",
+                      "on-secondary-fixed": "#2c0051",
+                      "surface-variant": "#313540",
+                      "on-tertiary": "#293040",
+                      "on-primary-fixed-variant": "#004395",
+                      "primary-fixed": "#d8e2ff",
+                      "tertiary-container": "#8a90a4",
+                      "surface-container": "#1c1f2a",
+                      "secondary-fixed-dim": "#ddb7ff",
+                      "primary-fixed-dim": "#adc6ff",
+                      "error": "#ffb4ab",
+                      "primary": "#adc6ff",
+                      "primary-container": "#4d8eff",
+                      "inverse-on-surface": "#2c303b",
+                      "surface-container-highest": "#313540",
+                      "on-secondary-fixed-variant": "#6900b3",
+                      "on-background": "#dfe2f1",
+                      "inverse-surface": "#dfe2f1",
+                      "surface-bright": "#353944",
+                      "tertiary-fixed": "#dce2f7",
+                      "on-surface": "#dfe2f1",
+                      "on-tertiary-container": "#232a39",
+                      "on-primary-container": "#00285d",
+                      "secondary-fixed": "#f0dbff",
+                      "on-tertiary-fixed-variant": "#404758",
+                      "on-surface-variant": "#c2c6d6",
+                      "surface": "#0f131d",
+                      "on-secondary": "#490080",
+                      "surface-tint": "#adc6ff",
+                      "surface-container-lowest": "#0a0e18",
+                      "secondary": "#ddb7ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "20px",
+                      "margin-desktop": "64px",
+                      "container-max": "1200px",
+                      "unit": "4px",
+                      "gutter": "24px",
+                      "section-gap": "128px"
+              },
+              "fontFamily": {
+                      "label-caps": ["Inter"],
+                      "headline-md": ["Geist", "sans-serif"],
+                      "label-mono": ["JetBrains Mono"],
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "display-lg-mobile": ["Geist", "sans-serif"],
+                      "display-lg": ["Geist", "sans-serif"]
+              },
+              "fontSize": {
+                      "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                      "headline-md": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "label-mono": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "400"}],
+                      "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.04em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="selection:bg-primary/30 selection:text-primary-fixed">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20 max-w-container-max mx-auto bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-sm">
+<div class="font-headline-md text-headline-md font-bold tracking-tighter text-on-surface dark:text-on-surface">
+            HYELCHURI
+        </div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-all duration-300" href="#">Work</a>
+<a class="font-body-md text-body-md text-primary font-bold border-b-2 border-primary pb-1" href="#">Expertise</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-all duration-300" href="#">AI Projects</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-all duration-300" href="#">About</a>
+</nav>
+<button class="font-label-mono text-label-mono px-6 py-2 rounded-full border border-primary text-primary hover:bg-primary/10 transition-all active:scale-95 duration-300">
+            Connect
+        </button>
+</header>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative min-h-[921px] flex items-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto overflow-hidden">
+<!-- Background Visuals -->
+<div class="absolute top-0 right-0 w-full h-full -z-10 pointer-events-none opacity-40">
+<div class="absolute top-1/4 right-[-10%] w-[600px] h-[600px] kinetic-gradient blur-3xl animate-pulse"></div>
+<canvas class="w-full h-full opacity-20" id="hero-canvas"></canvas>
+</div>
+<div class="w-full max-w-4xl relative z-10">
+<p class="font-label-mono text-label-mono text-primary mb-4 flex items-center gap-2">
+<span class="w-8 h-[1px] bg-primary"></span>
+                    Portfolio 2024
+                </p>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-2">
+                    Hrishit Yelchuri
+                </h1>
+<h2 class="font-display-lg text-display-lg text-primary opacity-90 mb-8">
+                    Product + AI + Data Science
+                </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-12 leading-relaxed">
+                    Developing intelligent systems that bridge the gap between high-dimensional technical research and intuitive user experiences.
+                </p>
+<div class="flex flex-wrap gap-4">
+<button class="group relative px-8 py-4 bg-primary text-on-primary font-label-caps text-label-caps rounded-lg overflow-hidden transition-transform active:scale-95">
+<span class="relative z-10">View Projects</span>
+<div class="absolute inset-0 bg-gradient-to-r from-primary to-primary-container opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</button>
+<button class="px-8 py-4 border border-outline-variant text-on-surface font-label-caps text-label-caps rounded-lg hover:border-primary transition-all hover:bg-white/5">
+                        Resume
+                    </button>
+<button class="group flex items-center gap-2 px-6 py-4 text-on-surface font-label-caps text-label-caps hover:text-primary transition-colors">
+                        Contact
+                        <span class="material-symbols-outlined transition-transform group-hover:translate-x-1" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="absolute bottom-12 left-margin-mobile md:left-margin-desktop flex gap-12 text-on-surface-variant/40 font-label-mono text-sm uppercase tracking-widest hidden md:flex">
+<div class="flex flex-col">
+<span>Availability</span>
+<span class="text-on-surface font-medium">Open to Research</span>
+</div>
+<div class="flex flex-col">
+<span>Location</span>
+<span class="text-on-surface font-medium">Remote / Global</span>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="about">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start">
+<!-- Left Column: Story -->
+<div class="md:col-span-7">
+<div class="inline-block px-3 py-1 bg-primary/10 border border-primary/20 rounded-full mb-8">
+<span class="font-label-mono text-xs text-primary uppercase tracking-tighter">01. About Me</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-8">
+                        The convergence of <span class="text-primary">mathematical rigor</span> and <span class="text-secondary">human-centric design</span>.
+                    </h3>
+<div class="space-y-6 text-body-lg text-on-surface-variant leading-relaxed">
+<p>
+                            Alumnus of <span class="text-on-surface font-medium">IIT BHU</span>, my journey in technology began at the intersection of complex problem solving and data-driven insights. I believe that true innovation isn't just about building powerful models, but about making those models accessible and meaningful within a business ecosystem.
+                        </p>
+<p>
+                            My approach is defined by "Kinetic Precision"—a methodology where rapid iteration is balanced with deep technical scrutiny. Whether I'm architecting a neural pipeline or refining a product strategy, my goal is to create systems that feel natural, yet possess extraordinary capabilities.
+                        </p>
+</div>
+<!-- Tech Stack / Experience Mini-grid -->
+<div class="mt-16 grid grid-cols-2 gap-8">
+<div>
+<span class="font-label-caps text-label-caps text-primary block mb-4">Core Ecosystem</span>
+<ul class="space-y-2 font-label-mono text-label-mono opacity-80">
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-primary rounded-full"></span> PyTorch &amp; TensorFlow</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-primary rounded-full"></span> LLM Orchestration</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-primary rounded-full"></span> MLOps Infrastructure</li>
+</ul>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-primary block mb-4">Strategy</span>
+<ul class="space-y-2 font-label-mono text-label-mono opacity-80">
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-primary rounded-full"></span> Product Roadmapping</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-primary rounded-full"></span> Data-driven Growth</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-primary rounded-full"></span> Systems Thinking</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Right Column: Focus Cards -->
+<div class="md:col-span-5 space-y-gutter mt-12 md:mt-0">
+<!-- Card 1 -->
+<div class="group relative p-8 rounded-xl bg-surface-container luminous-border transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-6 text-primary transition-colors group-hover:bg-primary group-hover:text-on-primary">
+<span class="material-symbols-outlined text-3xl" data-icon="neurology">neurology</span>
+</div>
+<h4 class="font-headline-md text-2xl text-on-surface mb-4">Neural Thinking</h4>
+<p class="font-body-md text-on-surface-variant opacity-80">
+                            Developing proprietary algorithms that mimic cognitive patterns, optimized for low-latency inference and high interpretability.
+                        </p>
+<div class="mt-8 flex gap-2">
+<span class="px-3 py-1 bg-surface-container-high rounded text-[10px] font-label-mono uppercase tracking-widest text-primary-fixed-dim">Deep Learning</span>
+<span class="px-3 py-1 bg-surface-container-high rounded text-[10px] font-label-mono uppercase tracking-widest text-primary-fixed-dim">RLHF</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group relative p-8 rounded-xl bg-surface-container luminous-border transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
+<div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center mb-6 text-secondary transition-colors group-hover:bg-secondary group-hover:text-on-secondary">
+<span class="material-symbols-outlined text-3xl" data-icon="schema">schema</span>
+</div>
+<h4 class="font-headline-md text-2xl text-on-surface mb-4">Systems Design</h4>
+<p class="font-body-md text-on-surface-variant opacity-80">
+                            Designing scalable, fault-tolerant architectures that serve as the backbone for next-generation AI-native applications.
+                        </p>
+<div class="mt-8 flex gap-2">
+<span class="px-3 py-1 bg-surface-container-high rounded text-[10px] font-label-mono uppercase tracking-widest text-secondary-fixed-dim">Cloud Native</span>
+<span class="px-3 py-1 bg-surface-container-high rounded text-[10px] font-label-mono uppercase tracking-widest text-secondary-fixed-dim">Kubernetes</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Visual Element -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto overflow-hidden">
+<div class="relative w-full aspect-[21/9] rounded-2xl overflow-hidden glass-panel luminous-border">
+<img alt="Abstract technical data visualization" class="w-full h-full object-cover grayscale opacity-30 group-hover:opacity-50 transition-opacity duration-700" data-alt="A cinematic, ultra-high-definition abstract visualization of flowing data streams and neural network nodes interconnecting in a deep navy and charcoal 3D space. Sharp electric blue light trails trace mathematical patterns across the dark background. The lighting is low-key with glowing neon accents, creating a high-end technical and sophisticated mood consistent with a modern AI portfolio." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsFihRr7e7cqfH3pnxTh43tbhjAwQUdQfG_lOrthdHSEafA9nwavBGR8cjSAurFsWSej2zEOTcbDqSSgoqQIpvH5iUaRxR0I7PSJpXCgx6hqIhdnQgpSuXETD9aelUk-fQkzMD8cMUGHsg_eKYqCPVsAiKr3uI8_jVwfUXMuV3SxVnW6QMM5qPR8Rd1iAHsXM2WNDfufr3u1f0JN_IzC5CAy_4Dn_7g5dgmiaPFGu8zehUAhkNkmXKnr5nLeH0PfEeHpmZqBqG9-8"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent"></div>
+<div class="absolute bottom-12 left-12 max-w-md">
+<h5 class="font-headline-md text-on-surface mb-2">Bridge technical depth with business impact.</h5>
+<p class="font-body-md text-on-surface-variant">Converting high-dimensional data into actionable product flywheels.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-background dark:bg-background border-t border-outline-variant/30 w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-gutter py-section-gap">
+<div class="font-headline-md text-headline-md text-primary">
+            HYELCHURI
+        </div>
+<div class="font-label-mono text-label-mono text-on-surface-variant dark:text-on-surface-variant">
+            © 2024 Hrishit Yelchuri. Built for the AI Era.
+        </div>
+<div class="flex gap-6">
+<a class="font-label-mono text-label-mono text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">GitHub</a>
+<a class="font-label-mono text-label-mono text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">LinkedIn</a>
+<a class="font-label-mono text-label-mono text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">ResearchGate</a>
+<a class="font-label-mono text-label-mono text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">Email</a>
+</div>
+</footer>
+<script>
+        // Micro-interaction: Canvas noise/particle effect for hero background
+        const canvas = document.getElementById('hero-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        let width, height;
+        let particles = [];
+
+        function init() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            particles = [];
+            for(let i = 0; i < 50; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    size: Math.random() * 2 + 1,
+                    speedX: (Math.random() - 0.5) * 0.5,
+                    speedY: (Math.random() - 0.5) * 0.5,
+                    alpha: Math.random() * 0.5
+                });
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => {
+                p.x += p.speedX;
+                p.y += p.speedY;
+
+                if(p.x < 0) p.x = width;
+                if(p.x > width) p.x = 0;
+                if(p.y < 0) p.y = height;
+                if(p.y > height) p.y = 0;
+
+                ctx.fillStyle = `rgba(173, 198, 255, ${p.alpha})`;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', init);
+        init();
+        animate();
+
+        // Reveal on scroll logic
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+            observer.observe(section);
+        });
+    </script>
+</body></html>
