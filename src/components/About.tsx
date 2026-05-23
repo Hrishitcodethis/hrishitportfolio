@@ -84,7 +84,7 @@ export default function About() {
           Tech Stack
         </h3>
 
-        <div className="flex flex-wrap justify-center gap-8 sm:gap-12 md:gap-16">
+        <div className="flex flex-wrap justify-center gap-4 sm:gap-6 md:gap-8 lg:gap-10">
           {techStack.map((tech) => (
             <div key={tech.name} className="flex flex-col items-center gap-3 group">
               <div className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 flex items-center justify-center rounded-2xl bg-surface-container-high/50 border border-white/5 group-hover:border-primary/20 group-hover:bg-primary/5 transition-all duration-300 group-hover:scale-110">
